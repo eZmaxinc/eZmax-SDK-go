@@ -3,7 +3,7 @@ eZmax API Definition (Full)
 
 This API expose all the functionnalities for the eZmax and eZsign applications.
 
-API version: 1.3.4
+API version: 1.3.5
 Contact: support-api@ezmax.ca
 */
 
@@ -28,6 +28,7 @@ type GlaccountAutocompleteElementResponse struct {
 	IGlaccountCode int32 `json:"iGlaccountCode"`
 	// The Description for the Glaccount in the language of the requester
 	SGlaccountDescriptionX string `json:"sGlaccountDescriptionX"`
+	EGlaccountContainertype FieldEGlaccountContainertype `json:"eGlaccountContainertype"`
 	// Whether the Glaccount is active or not
 	BGlaccountIsactive bool `json:"bGlaccountIsactive"`
 }
@@ -38,11 +39,12 @@ type _GlaccountAutocompleteElementResponse GlaccountAutocompleteElementResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGlaccountAutocompleteElementResponse(pkiGlaccountID int32, iGlaccountCode int32, sGlaccountDescriptionX string, bGlaccountIsactive bool) *GlaccountAutocompleteElementResponse {
+func NewGlaccountAutocompleteElementResponse(pkiGlaccountID int32, iGlaccountCode int32, sGlaccountDescriptionX string, eGlaccountContainertype FieldEGlaccountContainertype, bGlaccountIsactive bool) *GlaccountAutocompleteElementResponse {
 	this := GlaccountAutocompleteElementResponse{}
 	this.PkiGlaccountID = pkiGlaccountID
 	this.IGlaccountCode = iGlaccountCode
 	this.SGlaccountDescriptionX = sGlaccountDescriptionX
+	this.EGlaccountContainertype = eGlaccountContainertype
 	this.BGlaccountIsactive = bGlaccountIsactive
 	return &this
 }
@@ -127,6 +129,30 @@ func (o *GlaccountAutocompleteElementResponse) SetSGlaccountDescriptionX(v strin
 	o.SGlaccountDescriptionX = v
 }
 
+// GetEGlaccountContainertype returns the EGlaccountContainertype field value
+func (o *GlaccountAutocompleteElementResponse) GetEGlaccountContainertype() FieldEGlaccountContainertype {
+	if o == nil {
+		var ret FieldEGlaccountContainertype
+		return ret
+	}
+
+	return o.EGlaccountContainertype
+}
+
+// GetEGlaccountContainertypeOk returns a tuple with the EGlaccountContainertype field value
+// and a boolean to check if the value has been set.
+func (o *GlaccountAutocompleteElementResponse) GetEGlaccountContainertypeOk() (*FieldEGlaccountContainertype, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.EGlaccountContainertype, true
+}
+
+// SetEGlaccountContainertype sets field value
+func (o *GlaccountAutocompleteElementResponse) SetEGlaccountContainertype(v FieldEGlaccountContainertype) {
+	o.EGlaccountContainertype = v
+}
+
 // GetBGlaccountIsactive returns the BGlaccountIsactive field value
 func (o *GlaccountAutocompleteElementResponse) GetBGlaccountIsactive() bool {
 	if o == nil {
@@ -164,6 +190,7 @@ func (o GlaccountAutocompleteElementResponse) ToMap() (map[string]interface{}, e
 	toSerialize["pkiGlaccountID"] = o.PkiGlaccountID
 	toSerialize["iGlaccountCode"] = o.IGlaccountCode
 	toSerialize["sGlaccountDescriptionX"] = o.SGlaccountDescriptionX
+	toSerialize["eGlaccountContainertype"] = o.EGlaccountContainertype
 	toSerialize["bGlaccountIsactive"] = o.BGlaccountIsactive
 	return toSerialize, nil
 }
@@ -176,6 +203,7 @@ func (o *GlaccountAutocompleteElementResponse) UnmarshalJSON(data []byte) (err e
 		"pkiGlaccountID",
 		"iGlaccountCode",
 		"sGlaccountDescriptionX",
+		"eGlaccountContainertype",
 		"bGlaccountIsactive",
 	}
 

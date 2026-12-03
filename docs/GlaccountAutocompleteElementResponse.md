@@ -7,13 +7,14 @@ Name | Type | Description | Notes
 **PkiGlaccountID** | **int32** | The unique ID of the Glaccount | 
 **IGlaccountCode** | **int32** | The Code of the Glaccount | 
 **SGlaccountDescriptionX** | **string** | The Description for the Glaccount in the language of the requester | 
+**EGlaccountContainertype** | [**FieldEGlaccountContainertype**](FieldEGlaccountContainertype.md) |  | 
 **BGlaccountIsactive** | **bool** | Whether the Glaccount is active or not | 
 
 ## Methods
 
 ### NewGlaccountAutocompleteElementResponse
 
-`func NewGlaccountAutocompleteElementResponse(pkiGlaccountID int32, iGlaccountCode int32, sGlaccountDescriptionX string, bGlaccountIsactive bool, ) *GlaccountAutocompleteElementResponse`
+`func NewGlaccountAutocompleteElementResponse(pkiGlaccountID int32, iGlaccountCode int32, sGlaccountDescriptionX string, eGlaccountContainertype FieldEGlaccountContainertype, bGlaccountIsactive bool, ) *GlaccountAutocompleteElementResponse`
 
 NewGlaccountAutocompleteElementResponse instantiates a new GlaccountAutocompleteElementResponse object
 This constructor will assign default values to properties that have it defined,
@@ -86,6 +87,26 @@ and a boolean to check if the value has been set.
 `func (o *GlaccountAutocompleteElementResponse) SetSGlaccountDescriptionX(v string)`
 
 SetSGlaccountDescriptionX sets SGlaccountDescriptionX field to given value.
+
+
+### GetEGlaccountContainertype
+
+`func (o *GlaccountAutocompleteElementResponse) GetEGlaccountContainertype() FieldEGlaccountContainertype`
+
+GetEGlaccountContainertype returns the EGlaccountContainertype field if non-nil, zero value otherwise.
+
+### GetEGlaccountContainertypeOk
+
+`func (o *GlaccountAutocompleteElementResponse) GetEGlaccountContainertypeOk() (*FieldEGlaccountContainertype, bool)`
+
+GetEGlaccountContainertypeOk returns a tuple with the EGlaccountContainertype field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEGlaccountContainertype
+
+`func (o *GlaccountAutocompleteElementResponse) SetEGlaccountContainertype(v FieldEGlaccountContainertype)`
+
+SetEGlaccountContainertype sets EGlaccountContainertype field to given value.
 
 
 ### GetBGlaccountIsactive
